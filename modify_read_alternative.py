@@ -1,5 +1,10 @@
 #!/usr/bin/env python
 
+#Reads a bam file from stdin and modifies reads that overlap with a set of biallelic SNPs to carry the other allele, outputs SAM to stdin
+#takes a SNPlist (columns: chr, bp, ref_allele, alt_allele) as argument
+#samtools calmd $originalbam /proj/sllstore2017020/private/ref_seqs/hs37d5.fa | ./modify_read_alternative.py SGDP.snplist.txt | samtools view -b -u - > modified.bam
+
+
 import sys,re
 
 from bisect import bisect_right

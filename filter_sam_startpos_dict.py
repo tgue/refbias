@@ -4,6 +4,10 @@ import sys,subprocess
 from guppy import hpy
 from subprocess import Popen
 
+## Reads a bam file from stdin and compares it to a modified bam file. for each read, the location of original and modified BAM are compared and only reads mapping to the same position are written to stdout
+##samtools calmd $originalbam $refseq | samtools view -L $bedfile -h -q 30 - | filter_sam_startpos_dict.py $modifiedbam | samtools view -bh - > $modified.filter.bam
+
+
 bamfile=sys.argv[1]
 
 start_dict={}
@@ -19,11 +23,6 @@ for l in iter(process.stdout.readline,''):
 		start_dict[split[0]]=(split[2],split[3])
 	
 
-
-
-
-
-###samtools view -q 30 $bam_target | filter_sam_startpos_dict.py $bam_orig | samtools view -bS - > $bam_filtered
 
 
 

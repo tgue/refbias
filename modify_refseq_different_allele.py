@@ -1,13 +1,15 @@
 from Bio import SeqIO
 from Bio.SeqRecord import SeqRecord
 from random import shuffle
+import sys
 
 ##generate a pseudogenome with the alternative alleles from the SGDP data
+##Run: python modify_refseq_different_allele.py $tpedfile $refseq $bedfile
 
 
-snpref='/proj/sllstore2017087/nobackup/private/reference_bias/SGDP.merged.all.tped'
+snpref=sys.argv[1] #'/proj/sllstore2017087/nobackup/private/reference_bias/SGDP.merged.all.tped'
 
-records=list(SeqIO.parse('/proj/sllstore2017020/private/ref_seqs/hs37d5.fa','fasta'))
+records=list(SeqIO.parse(sys.argv[2],'fasta'))
 seq_dic={}
 for i in xrange(22):
 	seq=records[i].seq
@@ -20,7 +22,7 @@ snpid={}
 
 nucs=['A','C','G','T']
 
-posref='SGDP.200bp.bed'
+posref=sys.argv[3]
 pos_dic={}
 for l in open(posref):
 	split=l.split()
@@ -54,5 +56,5 @@ for i in xrange(22):
 	records[i]=SeqRecord(seq_dic[i],id=str(i+1),description='')
 
 
-SeqIO.write(records,"/proj/sllstore2017087/nobackup/private/reference_bias/ref_seqs/hs37d5.diffalleles.200bp.fa",'fasta')
+SeqIO.write(records,"modified_ref.pseudogenome.fa",'fasta')
 
