@@ -11,10 +11,10 @@ snpref=sys.argv[1] #'/proj/sllstore2017087/nobackup/private/reference_bias/SGDP.
 
 records=list(SeqIO.parse(sys.argv[2],'fasta'))
 seq_dic={}
-for i in xrange(22):
-	seq=records[i].seq
+for r in records:
+	seq=r.seq
 	newseq=seq.tomutable()
-	seq_dic[i]=newseq
+	seq_dic[r.id]=newseq
 
 
 snppos={}
@@ -40,7 +40,7 @@ for l in f:
 		alleles.remove('N')
 	if len(alleles)!=2:
 		continue
-	c=int(split[0])-1
+	c=split[0]
 	p=int(split[3])-1
 	if seq_dic[c][p] in alleles:
 		nucs=['A','G','C','T']
@@ -52,8 +52,8 @@ for l in f:
 f.close()
 
 
-for i in xrange(22):
-	records[i]=SeqRecord(seq_dic[i],id=str(i+1),description='')
+for r in records:
+	r=SeqRecord(seq_dic[r.id],id=r.id,description='')
 
 
 SeqIO.write(records,"modified_ref.pseudogenome.fa",'fasta')

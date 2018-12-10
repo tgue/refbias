@@ -19,8 +19,8 @@ for c in xrange(1,23):
 snpfile=open(sys.argv[1])
 for l in snpfile:
 	split=l.split()
-	ref_dict[int(split[0])][int(split[1])]=split[2]
-	alt_dict[int(split[0])][int(split[1])]=split[3]
+	ref_dict[split[0]][int(split[1])]=split[2]
+	alt_dict[split[0]][int(split[1])]=split[3]
 snpfile.close()
 
 key_dict={}
@@ -38,7 +38,7 @@ for l in sys.stdin:
 	split=l.rstrip().split('\t')
 	read=split[9]
 	readlen=len(read)
-	ch=int(split[2])
+	ch=split[2]
 	bp=int(split[3])
 
 	md=l.split('MD:Z:')[1].split('\t')[0]
