@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 
-#Reads a bam file from stdin and modifies reads that overlap with a set of biallelic SNPs to carry the other allele, outputs SAM to stdin
-#takes a SNPlist (columns: chr, bp, ref_allele, alt_allele) as argument
-#samtools calmd $originalbam /proj/sllstore2017020/private/ref_seqs/hs37d5.fa | ./modify_read_alternative.py SGDP.snplist.txt | samtools view -b -u - > modified.bam
-
-
 import sys,re
 
 from bisect import bisect_right
@@ -12,15 +7,15 @@ from bisect import bisect_right
 ref_dict={}
 alt_dict={}
 
-for c in xrange(1,23):
-	ref_dict[c]={}
-	alt_dict[c]={}
-
 snpfile=open(sys.argv[1])
 for l in snpfile:
 	split=l.split()
-	ref_dict[split[0]][int(split[1])]=split[2]
-	alt_dict[split[0]][int(split[1])]=split[3]
+	if ref_dict.has_key(split[0]):
+		ref_dict[split[0]][int(split[1])]=split[2]
+		alt_dict[split[0]][int(split[1])]=split[3]
+	else:
+		ref_dict[split[0]]={}
+		alt_dict[split[0]]={}
 snpfile.close()
 
 key_dict={}
@@ -41,7 +36,7 @@ for l in sys.stdin:
 	ch=split[2]
 	bp=int(split[3])
 
-	md=l.split('MD:Z:')[1].split('\t')[0]
+	md=l.rstrip().split('MD:Z:')[1].split('\t')[0]
 	if md.find('^')>0:
 		continue
 	matches=re.split('\D+',md)

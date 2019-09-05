@@ -28,6 +28,8 @@ for l in open(posref):
 	split=l.split()
 	pos_dic[(split[0],split[2])]=1
 
+found=0
+
 f=open(snpref)
 for l in f:
 	split=l.split()
@@ -45,6 +47,7 @@ for l in f:
 	if seq_dic[c][p] in alleles:
 		nucs=['A','G','C','T']
 		shuffle(nucs)
+		found+=1
 		for n in nucs:
 			if n not in alleles:
 				seq_dic[c][p]=n
@@ -52,8 +55,10 @@ for l in f:
 f.close()
 
 
-for r in records:
+for i in xrange(len(records)):
+	r=records[i]
 	r=SeqRecord(seq_dic[r.id],id=r.id,description='')
+	records[i]=r
 
 
 SeqIO.write(records,"modified_ref.pseudogenome.fa",'fasta')

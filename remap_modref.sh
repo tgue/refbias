@@ -18,14 +18,16 @@ cp ${original}.bai ${TMPDIR}/orig.bam.bai
 samtools calmd ${TMPDIR}/orig.bam /proj/sllstore2017020/private/ref_seqs/hs37d5.fa | samtools view -L $bedfile -h -b -q 30 - > ${TMPDIR}/bedfilter.bam
 samtools index ${TMPDIR}/bedfilter.bam
 
-bwa aln -l 16500 -n 0.01 -o 2 -t 8 ref_seqs/hs37d5.diffalleles.200bp.fa -b ${TMPDIR}/bedfilter.bam \
-| bwa samse ref_seqs/hs37d5.diffalleles.200bp.fa - ${TMPDIR}/bedfilter.bam  \
+bwa aln -l 16500 -n 0.01 -o 2 -t 8 ref_seqs/modified_ref.pseudogenome.fa -b ${TMPDIR}/bedfilter.bam \
+| bwa samse ref_seqs/modified_ref.pseudogenome.fa - ${TMPDIR}/bedfilter.bam  \
 | samtools view -F 4 -h - \
 | samtools sort -o ${TMPDIR}/bedfilter.altref.bam -
 
 samtools index ${TMPDIR}/bedfilter.altref.bam
 
-samtools calmd ${TMPDIR}/bedfilter.altref.bam ref_seqs/hs37d5.diffalleles.200bp.fa | percidentity_threshold.py 0.9 35 $TMPDIR/short.txt  | samtools view -L $bedfile -h -q 30 - | ./filter_sam_startpos_dict.py ${TMPDIR}/bedfilter.bam | samtools view -bh - > ${TMPDIR}/bedfilter.posfilter.altref.bam
+samtools calmd -b ${TMPDIR}/bedfilter.altref.bam ref_seqs/modified_ref.pseudogenome.fa > ${TMPDIR}/bedfilter.altref.MD.bam
+
+samtools calmd ${TMPDIR}/bedfilter.bam /proj/sllstore2017020/private/ref_seqs/hs37d5.fa | samtools view -L $bedfile -h -q 30 - | ./filter_sam_startpos_dict.py ${TMPDIR}/bedfilter.altref.MD.bam | samtools view -bh - > ${TMPDIR}/bedfilter.posfilter.altref.bam
 
 
 samtools index ${TMPDIR}/bedfilter.posfilter.altref.bam
