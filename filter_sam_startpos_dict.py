@@ -49,7 +49,7 @@ for line in sys.stdin:
 	if found:
 		print line.rstrip()
 
-h = hpy()
-f=open('memory.info','w')
-f.write(str(h.heap()))
-f.close()
+#h = hpy()
+#f=open('memory.info','w')
+#f.write(str(h.heap()))
+#f.close()

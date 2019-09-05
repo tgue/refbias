@@ -22,7 +22,7 @@ fbase=$(basename $inbam .bam)
 
 samtools index ${TMPDIR}/modified.remap.bam
 
-samtools calmd ${TMPDIR}/modified.remap.bam /proj/sllstore2017020/private/ref_seqs/hs37d5.fa | percidentity_threshold.py 0.9 35 $TMPDIR/short.txt | samtools view -bh - > ${TMPDIR}/modified.remap.MD.bam
+samtools calmd -b ${TMPDIR}/modified.remap.bam /proj/sllstore2017020/private/ref_seqs/hs37d5.fa > ${TMPDIR}/modified.remap.MD.bam
 
 samtools index ${TMPDIR}/modified.remap.MD.bam
 
