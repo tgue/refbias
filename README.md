@@ -1,6 +1,6 @@
 # Scripts for filtering BAM files at a known set of SNPs in order to reduce reference bias
 
-Preprint forthcoming
+Please cite Günther, T. & Nettelblad C. (2019) ‘The presence and impact of reference bias on population genomic studies of prehistoric human populations’ PLOS Genetics https://doi.org/10.1371/journal.pgen.1008302
 
 Contact torsten 'dot' guenther 'at' ebc 'dot' uu 'dot' se for comments.
 
